@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% if article %}编辑词条{% else %}创建词条{% endif %} - 百度百科简易版</title>
+    <style>
+        body {
+            font-family: Arial, "Microsoft YaHei", sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background-color: #f8f9fa;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        header {
+            background-color: #333;
+            color: white;
+            padding: 15px 0;
+            text-align: center;
+        }
+        .header-content h1 {
+            margin: 0;
+            font-size: 28px;
+        }
+        .form-container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 5px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            margin-top: 20px;
+        }
+        .form-title {
+            font-size: 24px;
+            margin: 0 0 20px 0;
+            color: #333;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #333;
+        }
+        .form-input,
+        .form-textarea,
+        .form-select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+            font-family: inherit;
+            box-sizing: border-box;
+        }
+        .form-textarea {
+            min-height: 200px;
+            resize: vertical;
+        }
+        .form-input:focus,
+        .form-textarea:focus,
+        .form-select:focus {
+            outline: none;
+            border-color: #1e90ff;
+        }
+        .form-actions {
+            margin-top: 30px;
+            display: flex;
+            gap: 15px;
+        }
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 16px;
+            transition: background-color 0.3s;
+        }
+        .btn-primary {
+            background-color: #1e90ff;
+            color: white;
+        }
+        .btn-primary:hover {
+            background-color: #187bcd;
+        }
+        .btn-secondary {
+            background-color: #6c757d;
+            color: white;
+        }
+        .btn-secondary:hover {
+            background-color: #5a6268;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <h1>百度百科简易版</h1>
+        </div>
+    </header>
+    
+    <div class="container">
+        <div class="form-container">
+            <h2 class="form-title">{% if article %}编辑词条{% else %}创建词条{% endif %}</h2>
+            
+            <form method="post">
+                {% csrf_token %}
+                
+                <div class="form-group">
+                    <label for="title" class="form-label">标题</label>
+                    <input type="text" id="title" name="title" class="form-input" 
+                           value="{% if article %}{{ article.title }}{% endif %}" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="category" class="form-label">分类</label>
+                    <select id="category" name="category" class="form-select">
+                        <option value="">请选择分类（可选）</option>
+                        {% for category in categories %}
+                        <option value="{{ category.id }}" 
+                                {% if article and article.category and article.category.id == category.id %}selected{% endif %}>
+                            {{ category.name }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="content" class="form-label">内容</label>
+                    <textarea id="content" name="content" class="form-textarea" required>
+                        {% if article %}{{ article.content }}{% endif %}
+                    </textarea>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">{% if article %}保存修改{% else %}创建词条{% endif %}</button>
+                    <a href="{% if article %}{% url 'article_detail' article.id %}{% else %}{% url 'article_list' %}{% endif %}" 
+                       class="btn btn-secondary">取消</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

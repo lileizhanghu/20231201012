@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ article.title }} - 百度百科简易版</title>
+    <style>
+        body {
+            font-family: Arial, "Microsoft YaHei", sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background-color: #f8f9fa;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        header {
+            background-color: #333;
+            color: white;
+            padding: 15px 0;
+            text-align: center;
+        }
+        .header-content h1 {
+            margin: 0;
+            font-size: 28px;
+        }
+        .article-container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 5px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            margin-top: 20px;
+        }
+        .article-header {
+            border-bottom: 1px solid #eee;
+            padding-bottom: 20px;
+            margin-bottom: 20px;
+        }
+        .article-title {
+            font-size: 28px;
+            margin: 0 0 15px 0;
+            color: #333;
+        }
+        .article-meta {
+            color: #666;
+            font-size: 14px;
+            display: flex;
+            gap: 20px;
+        }
+        .article-content {
+            font-size: 16px;
+            line-height: 1.8;
+            color: #333;
+        }
+        .article-actions {
+            margin-top: 30px;
+            display: flex;
+            gap: 15px;
+        }
+        .btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 14px;
+            transition: background-color 0.3s;
+        }
+        .btn-primary {
+            background-color: #1e90ff;
+            color: white;
+        }
+        .btn-primary:hover {
+            background-color: #187bcd;
+        }
+        .btn-danger {
+            background-color: #dc3545;
+            color: white;
+        }
+        .btn-danger:hover {
+            background-color: #c82333;
+        }
+        .btn-secondary {
+            background-color: #6c757d;
+            color: white;
+        }
+        .btn-secondary:hover {
+            background-color: #5a6268;
+        }
+        .back-link {
+            margin-top: 20px;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <h1>百度百科简易版</h1>
+        </div>
+    </header>
+    
+    <div class="container">
+        <div class="article-container">
+            <div class="article-header">
+                <h2 class="article-title">{{ article.title }}</h2>
+                <div class="article-meta">
+                    {% if article.category %}
+                        <span>分类：{{ article.category.name }}</span>
+                    {% else %}
+                        <span>分类：无</span>
+                    {% endif %}
+                    <span>创建时间：{{ article.created_at|date:"Y-m-d H:i" }}</span>
+                    <span>更新时间：{{ article.updated_at|date:"Y-m-d H:i" }}</span>
+                    <span>浏览量：{{ article.views }}</span>
+                </div>
+            </div>
+            
+            <div class="article-content">
+                {{ article.content|linebreaks }}
+            </div>
+            
+            <div class="article-actions">
+                <a href="{% url 'article_edit' article.id %}" class="btn btn-primary">编辑词条</a>
+                <a href="{% url 'article_delete' article.id %}" class="btn btn-danger">删除词条</a>
+            </div>
+            
+            <div class="back-link">
+                <a href="{% url 'article_list' %}" class="btn btn-secondary">返回列表</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
